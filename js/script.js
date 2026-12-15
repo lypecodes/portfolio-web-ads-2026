@@ -4,7 +4,7 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ============================================================
-     FUNDO DINÂMICO ANIMADO (ASTROLÁBIO E PARTÍCULAS SUAVES)
+     1. FUNDO DINÂMICO ANIMADO (ASTROLÁBIO E PARTÍCULAS SUAVES)
      ============================================================ */
   const canvas = document.getElementById('dynamic-bg-canvas');
   const ctx = canvas?.getContext('2d');
@@ -160,19 +160,19 @@
   }, { passive: true });
 
   /* ============================================================
-     MENU MOBILE E ANIMAÇÃO DE ENTRADA DAS SEÇÕES
+     2. MENU MOBILE E ANIMAÇÃO DE ENTRADA DAS SEÇÕES
      ============================================================ */
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
 
   mobileBtn?.addEventListener('click', () => {
-    const isHidden = mobileMenu.classList.toggle('hidden');
-    mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+    const isOpen = mobileMenu?.classList.toggle('open');
+    mobileBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
   });
 
   document.querySelectorAll('.mobile-link').forEach((link) => {
     link.addEventListener('click', () => {
-      mobileMenu?.classList.add('hidden');
+      mobileMenu?.classList.remove('open');
       mobileBtn?.setAttribute('aria-expanded', 'false');
     });
   });
@@ -191,12 +191,8 @@
   document.querySelectorAll('.reveal-section').forEach((sec) => observer.observe(sec));
 
   /* ============================================================
-     LISTA DE PROJETOS E CONTROLE DA JANELA MODAL
+     3. FILTROS E MODAL DOS 5 PROJETOS
      ============================================================ */
-/* ============================================================
-   FILTROS E MODAL DOS 6 PROJETOS (SEM SOBRESCREVER O HTML)
-   ============================================================ */
-(function initPortfolioCards() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
@@ -217,41 +213,55 @@
   });
 
   const projectDetails = {
+    villakakaw: {
+      category: 'WEB & UI',
+      title: 'Villa Kakaw — Catálogo Artesanal',
+      description: 'Site vitrine colaborativo para confeitaria artesanal, estruturado com cards de produtos, paleta de cores personalizada, tipografia editorial e adaptação para dispositivos móveis.',
+      highlights: [
+        'Identidade visual personalizada com variáveis CSS',
+        'Grid responsivo para exibição de catálogo',
+        'Estrutura semântica em HTML5 e CSS3'
+      ]
+    },
     vagas: {
       category: 'WEB & IMPACTO SOCIAL',
       title: 'Plataforma de Vagas para Mulheres de Paracatu',
       description: 'Portal desenvolvido para conectar mulheres de Paracatu a oportunidades locais de emprego, com cadastro, filtros de candidatas e gestão de vagas.',
-      highlights: ['Estrutura semântica em HTML5 e CSS3 responsivo', 'Filtros dinâmicos de oportunidades em JavaScript', 'Interface focada em acessibilidade e clareza']
+      highlights: [
+        'Estrutura semântica em HTML5 e CSS3 responsivo',
+        'Filtros dinâmicos de oportunidades em JavaScript',
+        'Interface focada em acessibilidade e clareza'
+      ]
     },
     arduino: {
       category: 'SISTEMAS EMBARCADOS',
       title: 'Robô Autônomo com Arduino',
-      description: 'Protótipo robótico com leitura ultrassônica para detecção de obstáculos e navegação autônoma em tempo real.',
-      highlights: ['Leitura de distância com sensor ultrassônico HC-SR04', 'Controle de tração com driver Ponte H L298N', 'Lógica de decisão embarcada em C/C++']
-    },
-    linux: {
-      category: 'LINUX & AUTOMAÇÃO',
-      title: 'Automação de Servidores & Backup em Linux',
-      description: 'Menu interativo em Bash para provisionamento de serviços de rede e agendamento de cópias de segurança.',
-      highlights: ['Compactação incremental automatizada', 'Transferência segura via SSH/SCP sem senha', 'Agendamento periódico via Crontab e logs com timestamp']
-    },
-    batalha: {
-      category: 'ALGORITMOS & LINGUAGEM C',
-      title: 'Sistema de Batalha Naval em C',
-      description: 'Aplicação acadêmica em terminal baseada em matrizes 6×6, desenvolvida em equipe para consolidação de lógica estruturada.',
-      highlights: ['Manipulação de matrizes bidimensionais 6×6', 'Desenvolvimento iterativo seguindo o Modelo Espiral', 'Validação de entradas e modularização em funções']
+      description: 'Protótipo robótico com leitura ultrassônica para detecção de obstáculos, controle de motores via Ponte H e navegação autônoma em tempo real.',
+      highlights: [
+        'Leitura de distância com sensor ultrassônico HC-SR04',
+        'Controle de tração com driver Ponte H L298N',
+        'Lógica de decisão embarcada em C/C++'
+      ]
     },
     tli: {
       category: 'WEB & CMS',
       title: 'Site Institucional TLI Imob',
-      description: 'Portal institucional responsivo para o segmento imobiliário, focado na apresentação organizada de imóveis e contato direto.',
-      highlights: ['Catálogo visual de imóveis com filtros', 'Otimização para dispositivos móveis', 'Integração direta para atendimento comercial']
+      description: 'Portal institucional responsivo para o segmento imobiliário, focado na apresentação organizada de imóveis, filtragem de catálogo e contato direto.',
+      highlights: [
+        'Catálogo visual de imóveis com filtros',
+        'Otimização para dispositivos móveis',
+        'Integração direta para atendimento comercial'
+      ]
     },
     phlype: {
       category: 'FRONTEND & INTERATIVIDADE',
       title: 'Interfaces Web & Vitrine PHLYPE',
-      description: 'Projetos frontend autorais e páginas interativas personalizadas construídas com semântica rigorosa e layout responsivo.',
-      highlights: ['Layouts construídos manualmente com Flexbox e CSS Grid', 'Micro-interações e transições suaves', 'Identidade visual autoral sem uso de frameworks CSS']
+      description: 'Projetos frontend autorais e páginas interativas personalizadas construídas com semântica rigorosa, animações suaves e layout responsivo.',
+      highlights: [
+        'Layouts construídos manualmente com Flexbox e CSS Grid',
+        'Micro-interações e transições suaves',
+        'Identidade visual autoral sem uso de frameworks CSS'
+      ]
     }
   };
 
@@ -277,94 +287,16 @@
     });
   });
 
-  if (closeModalBtn && modal) {
-    closeModalBtn.addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') modal.classList.remove('open');
-    });
-  }
-})();
-
-  const projectsGrid = document.getElementById('projects-grid');
-  const modal = document.getElementById('project-modal');
-  const modalCategory = document.getElementById('modal-project-category');
-  const modalBody = document.getElementById('modal-project-body');
-
-  function renderProjects(filter = 'all') {
-    if (!projectsGrid) return;
-    const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
-
-    projectsGrid.innerHTML = list.map((p) => `
-      <article class="codex-frame p-6 flex flex-col justify-between gap-5">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-medieval text-[11px] tracking-[0.14em] text-[var(--gold)]">${p.categoryLabel}</span>
-            <span class="gold-dot" aria-hidden="true"></span>
-          </div>
-          <h3 class="font-medieval text-xl font-bold text-[var(--parchment)]">${p.title}</h3>
-          <p class="text-xs sm:text-sm text-[var(--parchment-dim)] leading-relaxed">${p.summary}</p>
-        </div>
-
-        <div class="pt-3 border-t border-[var(--stone-line)] flex items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-1.5">
-            ${p.stack.slice(0, 3).map((t) => `<span class="font-mono text-[11px] text-[var(--parchment-dim)] bg-[#13100D] px-2 py-0.5 border border-[var(--stone-line)]">${t}</span>`).join('')}
-          </div>
-          <button type="button" data-open-project="${p.id}" class="font-medieval text-xs tracking-wider text-[var(--gold)] hover:underline shrink-0">
-            Detalhes →
-          </button>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  document.querySelectorAll('.filter-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProjects(btn.getAttribute('data-filter'));
-    });
+  closeModalBtn?.addEventListener('click', () => modal?.classList.remove('open'));
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
   });
-
-  projectsGrid?.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-open-project]');
-    if (!trigger) return;
-    const item = PROJECTS.find((x) => x.id === trigger.getAttribute('data-open-project'));
-    if (!item || !modal) return;
-
-    modalCategory.textContent = item.categoryLabel;
-    modalBody.innerHTML = `
-      <h3 id="modal-project-title" class="font-medieval text-2xl font-bold text-[var(--parchment)]">${item.title}</h3>
-      <p class="text-sm text-[var(--parchment-dim)] leading-relaxed">${item.summary}</p>
-
-      <div class="space-y-3 pt-2">
-        <div class="p-3.5 bg-[#120F0C] border border-[var(--stone-line)]">
-          <span class="font-medieval text-[10px] tracking-wider text-[var(--gold)] block mb-1">OBJETIVO &amp; CONTEXTO</span>
-          <p class="text-xs sm:text-sm text-[var(--parchment-dim)]">${item.challenge}</p>
-        </div>
-        <div class="p-3.5 bg-[#120F0C] border border-[var(--stone-line)]">
-          <span class="font-medieval text-[10px] tracking-wider text-[var(--emerald)] block mb-1">IMPLEMENTAÇÃO TÉCNICA</span>
-          <p class="text-xs sm:text-sm text-[var(--parchment-dim)]">${item.solution}</p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap gap-2 pt-1">
-        ${item.stack.map((t) => `<span class="font-mono text-xs px-2.5 py-1 border border-[var(--stone-line)] text-[var(--gold)]">${t}</span>`).join('')}
-      </div>
-    `;
-    modal.classList.add('open');
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') modal?.classList.remove('open');
   });
-
-  document.getElementById('close-project-modal')?.addEventListener('click', () => modal?.classList.remove('open'));
-  modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal?.classList.remove('open'); });
-
-  renderProjects('all');
 
   /* ============================================================
-     AVISO NA TELA, BOTÕES DE COPIAR E FORMULÁRIO
+     4. AVISO NA TELA, BOTÕES DE COPIAR E FORMULÁRIO
      ============================================================ */
   const toastBanner = document.getElementById('toast-banner');
   const toastMessage = document.getElementById('toast-message');
